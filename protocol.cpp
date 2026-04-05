@@ -22,6 +22,8 @@ static const char* ppszTypeName[] =
     "block",
 };
 
+unsigned short nDefaultP2Port = 0;
+
 unsigned char pchMessageStart[4] = { 0x0f, 0x68, 0xc6, 0xcb };
 
 CMessageHeader::CMessageHeader()
