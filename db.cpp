@@ -188,10 +188,11 @@ void CAddrDb::GetIPs_(set<CNetAddr>& ips, uint64_t requestedFlags, int max, cons
   if (!goodIdFiltered.size())
     return;
 
-  if (max > goodIdFiltered.size() / 2)
-    max = goodIdFiltered.size() / 2;
-  if (max < 1)
-    max = 1;
+  // Small networks get every good node.
+  // Half of a tiny set can be a single IPv6 node, which leaves A queries with an empty answer.
+  int limit = goodIdFiltered.size() <= 8 ? goodIdFiltered.size() : goodIdFiltered.size() / 2;
+  if (max > limit)
+    max = limit;
 
   set<int> ids;
   while (ids.size() < max) {
