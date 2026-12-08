@@ -225,7 +225,8 @@ class CNode {
       if (ReadCompactSize(vRecv) == 1) {
         std::array<std::byte, BLOCK_HEADER_SIZE> header;
         vRecv >> header;
-        ReadCompactSize(vRecv); // Number of transactions (always 0).
+        // Viacoin AuxPoW headers carry merged-mining data after these 80 bytes, so nothing after them is parsed.
+        // The block hash covers only the 80 bytes, and the unread rest of the message is discarded.
         fMatch = Hash(header) == hashKnownBlock;
       }
       if (!fMatch) return false;

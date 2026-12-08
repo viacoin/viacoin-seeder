@@ -551,7 +551,7 @@ static const string testnet_seeds[] = {"testnet.viacoin.net", "seed-testnet.viac
 static const string *seeds = mainnet_seeds;
 
 // Blocks that good nodes must have in their active chain.
-// The mainnet block is Viacoin height 14000000, an AuxPoW block whose hash covers only the first 80 header bytes.
+// The mainnet block is Viacoin height 14000000, an AuxPoW block.
 // No Viacoin testnet block is configured, so testnet skips the check unless --knownblock is given.
 static constexpr uint256 mainnet_known_block{"836011fe4b7fa8f226683d17cc12b541aabfb50abebfd24ca896103ea3e914db"}; // height 14000000
 static constexpr uint256 testnet_known_block{};
