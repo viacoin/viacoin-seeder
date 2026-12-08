@@ -19,7 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(__GLIBC__) && defined(__GLIBC_PREREQ)
+#if defined(__GLIBC__) && defined(__GLIBC_PREREQ) && defined(__USE_MISC)
 #if __GLIBC_PREREQ(2, 38)
 #define BITCOIN_SEEDER_SYSTEM_STRLCATCPY 1
 #endif

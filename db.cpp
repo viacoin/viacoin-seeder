@@ -193,6 +193,8 @@ void CAddrDb::GetIPs_(set<CNetAddr>& ips, uint64_t requestedFlags, int max, cons
   int limit = goodIdFiltered.size() <= 8 ? goodIdFiltered.size() : goodIdFiltered.size() / 2;
   if (max > limit)
     max = limit;
+  if (max < 1)
+    max = 1;
 
   set<int> ids;
   while (ids.size() < max) {
